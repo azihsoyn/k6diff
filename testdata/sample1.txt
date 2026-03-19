@@ -1,0 +1,53 @@
+
+     execution: local
+        script: k6/dashboard-load-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 3m10s max duration (incl. graceful stop):
+              * dashboard_view: Up to 100 looping VUs for 2m40s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+INFO[0000] ダッシュボードIDが未指定のため、APIから取得します...                source=console
+INFO[0001] ダッシュボードID (API取得): 150件                       source=console
+     █ signin
+
+       ✓ signin: status 200
+
+     █ view_dashboard
+
+       ✓ dashboard: status 200
+       ✓ tables list: status 200
+       ✓ dashboard views: status 200
+       ✓ reports search: status 200
+       ✓ table detail: status 200
+       ✓ aggregate: status 200
+
+   ✗ aggregate_time.................: avg=748.6ms  min=31ms    med=120ms   max=23.79s   p(90)=494ms    p(95)=3.65s
+     checks.........................: 100.00% ✓ 29482      ✗ 0
+   ✗ dashboard_load_time............: avg=2.36s    min=342ms   med=831ms   max=28.68s   p(90)=2.63s    p(95)=16.03s
+     dashboard_meta_time............: avg=67.75ms  min=22ms    med=59ms    max=359ms    p(90)=114ms    p(95)=144.59ms
+     dashboard_views_time...........: avg=228.69ms min=78ms    med=173ms   max=763ms    p(90)=446.2ms  p(95)=540.59ms
+     data_received..................: 1.6 GB  9.6 MB/s
+     data_sent......................: 14 MB   79 kB/s
+   ✓ error_rate.....................: 0.00%   ✓ 0          ✗ 25818
+     group_duration.................: avg=2.18s    min=40.53ms med=800.4ms max=28.68s   p(90)=2.02s    p(95)=15.47s
+     http_req_blocked...............: avg=161.63µs min=0s      med=0s      max=88.48ms  p(90)=1µs      p(95)=2µs
+     http_req_connecting............: avg=54.14µs  min=0s      med=0s      max=46.81ms  p(90)=0s       p(95)=0s
+   ✗ http_req_duration..............: avg=290.09ms min=13.39ms med=63.82ms max=23.79s   p(90)=217.61ms p(95)=383.53ms
+       { expected_response:true }...: avg=290.09ms min=13.39ms med=63.82ms max=23.79s   p(90)=217.61ms p(95)=383.53ms
+     http_req_failed................: 0.00%   ✓ 0          ✗ 29484
+     http_req_receiving.............: avg=9.47ms   min=7µs     med=133µs   max=430.93ms p(90)=26.21ms  p(95)=65.97ms
+     http_req_sending...............: avg=204.44µs min=7µs     med=109µs   max=25.43ms  p(90)=373µs    p(95)=519µs
+     http_req_tls_handshaking.......: avg=102.79µs min=0s      med=0s      max=41.55ms  p(90)=0s       p(95)=0s
+     http_req_waiting...............: avg=280.41ms min=13.05ms med=58.23ms max=23.79s   p(90)=183.96ms p(95)=367ms
+     http_reqs......................: 29484   171.868996/s
+     iteration_duration.............: avg=12.49s   min=5.53s   med=11.6s   max=39.73s   p(90)=15.86s   p(95)=26.4s
+     iterations.....................: 1169    6.814369/s
+     reports_search_time............: avg=228.69ms min=78ms    med=173ms   max=763ms    p(90)=446.2ms  p(95)=540.59ms
+     signin_time....................: avg=76.48ms  min=40ms    med=85ms    max=136ms    p(90)=104ms    p(95)=106.1ms
+     table_detail_time..............: avg=118.29ms min=30ms    med=104ms   max=448ms    p(90)=198ms    p(95)=241.49ms
+     tables_list_time...............: avg=228.69ms min=78ms    med=173ms   max=763ms    p(90)=446.2ms  p(95)=540.59ms
+     vus............................: 1       min=0        max=100
+
+running (2m51.5s), 000/100 VUs, 1169 complete and 0 interrupted iterations
+dashboard_view ✓ [======================================] 000/100 VUs  2m40s
+ERRO[0171] thresholds on metrics 'aggregate_time, dashboard_load_time, http_req_duration' have been crossed
